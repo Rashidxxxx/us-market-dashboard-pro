@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>US Market Dashboard Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="terminal">
+    <header class="topbar">
+      <div>
+        <h1>US Market Dashboard Pro</h1>
+        <p id="marketStatus">Loading market status...</p>
+      </div>
+      <div class="clockbox">
+        <span>NY <b id="nyTime">--:--</b></span>
+        <span>KSA <b id="ksaTime">--:--</b></span>
+        <span class="live-dot">LIVE</span>
+      </div>
+    </header>
+
+    <section class="macro-row" id="macroRow"></section>
+
+    <nav class="tabs" id="tabs"></nav>
+
+    <section class="content">
+      <aside class="stock-panel">
+        <div class="panel-head">
+          <input id="search" placeholder="Search symbol / company" />
+          <button id="refreshBtn">Refresh</button>
+        </div>
+        <div class="stock-list" id="stockList"></div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="chart-head">
+          <div>
+            <h2 id="selectedName">Select a stock</h2>
+            <p id="selectedMeta">Price, movement and details</p>
+          </div>
+          <div class="range-buttons">
+            <button>1D</button><button>5D</button><button>1M</button><button>6M</button><button>1Y</button>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div id="tradingviewChart"></div>
+        </div>
+        <div class="bottom-widgets">
+          <div class="widget"><h3>Top Gainers</h3><div id="gainers"></div></div>
+          <div class="widget"><h3>Top Losers</h3><div id="losers"></div></div>
+          <div class="widget"><h3>Heatmap</h3><div id="heatmap"></div></div>
+        </div>
+      </section>
+
+      <aside class="news-panel">
+        <h3>Market News</h3>
+        <div id="newsList"></div>
+      </aside>
+    </section>
+
+    <footer class="ticker" id="ticker"></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="sectors.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
