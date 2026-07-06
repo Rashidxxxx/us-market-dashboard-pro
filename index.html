@@ -10,61 +10,57 @@
   <div class="bg-grid"></div>
   <main class="terminal">
     <header class="topbar">
-      <div>
-        <h1>US Market Dashboard Pro</h1>
-        <p id="marketStatus">Loading market status...</p>
-      </div>
-      <div class="clockbox">
-        <span>NY <b id="nyTime">--:--</b></span>
-        <span>KSA <b id="ksaTime">--:--</b></span>
-        <span class="live-dot">LIVE</span>
-      </div>
+      <div class="brand"><div class="flag">🇺🇸</div><div><h1>US Market Dashboard Pro <span>Pro</span></h1><p>Real-time Market Data & Analytics</p></div></div>
+      <div class="status-pill"><b id="marketDot">●</b><div><strong id="marketStatus">Loading</strong><small id="marketCountdown">--</small></div></div>
+      <div class="time-card"><small>New York</small><b id="nyTime">--:--</b><em id="nyDate">--</em></div>
+      <div class="time-card"><small>Saudi Arabia</small><b id="ksaTime">--:--</b><em id="ksaDate">--</em></div>
+      <div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search stocks, ETFs..." /></div>
+      <div class="icon-btn">☀</div><div class="icon-btn">★</div><div class="icon-btn">⚙</div>
     </header>
 
     <section class="macro-row" id="macroRow"></section>
 
-    <nav class="tabs" id="tabs"></nav>
-
-    <section class="content">
-      <aside class="stock-panel">
-        <div class="panel-head">
-          <input id="search" placeholder="Search symbol / company" />
-          <button id="refreshBtn">Refresh</button>
-        </div>
+    <section class="layout">
+      <aside class="watch-card glass">
+        <div class="panel-title"><div><h2>⭐ WATCHLIST</h2><p><span id="watchCount">12</span> items</p></div><button id="refreshBtn">↻</button></div>
+        <div class="mode-switch"><button class="active">Watchlist</button><button>All Stocks</button></div>
+        <div class="list-head"><span>Symbol</span><span>Price</span><span>Chg %</span></div>
         <div class="stock-list" id="stockList"></div>
+        <button class="manage">⚙ Manage Watchlist</button>
       </aside>
 
-      <section class="main-panel">
-        <div class="chart-head">
-          <div>
-            <h2 id="selectedName">Select a stock</h2>
-            <p id="selectedMeta">Price, movement and details</p>
+      <section class="center-col">
+        <div class="chart-panel glass">
+          <div class="chart-head">
+            <div><h2 id="selectedName">ARM – Arm Holdings</h2><p id="selectedMeta">NASDAQ: ARM</p></div>
+            <button class="tv-btn">TradingView</button>
           </div>
-          <div class="range-buttons">
-            <button>1D</button><button>5D</button><button>1M</button><button>6M</button><button>1Y</button>
-          </div>
+          <div class="range-buttons"><button class="active">1D</button><button>5D</button><button>1M</button><button>3M</button><button>6M</button><button>YTD</button><button>1Y</button><button>5Y</button><button>All</button></div>
+          <div class="chart-card"><div id="tradingviewChart"></div></div>
         </div>
-        <div class="chart-card">
-          <div id="tradingviewChart"></div>
-        </div>
-        <div class="bottom-widgets">
-          <div class="widget"><h3>Top Gainers</h3><div id="gainers"></div></div>
-          <div class="widget"><h3>Top Losers</h3><div id="losers"></div></div>
-          <div class="widget"><h3>Heatmap</h3><div id="heatmap"></div></div>
+
+        <div class="mini-row">
+          <div class="widget glass"><h3>🔥 TOP GAINERS</h3><div id="gainers"></div></div>
+          <div class="widget glass"><h3>📉 TOP LOSERS</h3><div id="losers"></div></div>
         </div>
       </section>
 
-      <aside class="news-panel">
-        <h3>Market News</h3>
-        <div id="newsList"></div>
+      <aside class="heat-card glass">
+        <div class="panel-title"><div><h2>🔥 MARKET HEATMAP</h2><p id="heatSubtitle">Watchlist performance</p></div><select id="heatSelect"></select></div>
+        <div id="heatmap" class="heatmap"></div>
       </aside>
     </section>
 
-    <footer class="ticker" id="ticker"></footer>
-  </main>
+    <section class="table-card glass">
+      <div class="table-tabs" id="tabs"></div>
+      <table>
+        <thead><tr><th>#</th><th>Symbol</th><th>Company</th><th>Price</th><th>Change</th><th>Change %</th><th>Day High</th><th>Day Low</th><th>Sector</th><th>Action</th></tr></thead>
+        <tbody id="marketTable"></tbody>
+      </table>
+    </section>
 
-  <script src="config.js"></script>
-  <script src="sectors.js"></script>
-  <script src="app.js"></script>
+    <footer class="ticker"><div id="ticker" class="ticker-inner"></div><div class="last"><span class="live-dot">●</span> <b id="bottomStatus">Market</b> <span>Last updated: <b id="lastUpdate">--</b></span></div></footer>
+  </main>
+  <script src="config.js"></script><script src="sectors.js"></script><script src="app.js"></script>
 </body>
 </html>
